@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春晚计算器魔术</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 主标题 -->
+        <h1 class="title">春晚计算器魔术</h1>
+
+        <!-- 计算器主体 -->
+        <div class="calculator">
+            <!-- 显示屏 -->
+            <div class="display">
+                <div class="display-main" id="displayMain">0</div>
+                <div class="display-history" id="displayHistory"></div>
+            </div>
+
+            <!-- 按钮区域 -->
+            <div class="buttons">
+                <button class="btn btn-number" data-value="7">7</button>
+                <button class="btn btn-number" data-value="8">8</button>
+                <button class="btn btn-number" data-value="9">9</button>
+                <button class="btn btn-operator" data-value="÷">÷</button>
+
+                <button class="btn btn-number" data-value="4">4</button>
+                <button class="btn btn-number" data-value="5">5</button>
+                <button class="btn btn-number" data-value="6">6</button>
+                <button class="btn btn-operator" data-value="×">×</button>
+
+                <button class="btn btn-number" data-value="1">1</button>
+                <button class="btn btn-number" data-value="2">2</button>
+                <button class="btn btn-number" data-value="3">3</button>
+                <button class="btn btn-operator" data-value="-">-</button>
+
+                <button class="btn btn-clear" data-value="C">C</button>
+                <button class="btn btn-number" data-value="0">0</button>
+                <button class="btn btn-number" data-value=".">.</button>
+                <button class="btn btn-operator" data-value="+">+</button>
+
+                <button class="btn btn-operator btn-equals" data-value="=">=</button>
+            </div>
+
+            <!-- 重置按钮 -->
+            <button class="btn-reset" id="btnReset">重新开始</button>
+        </div>
+
+        <!-- 设置面板（隐藏） -->
+        <div class="settings-panel" id="settingsPanel">
+            <h2>魔术设置</h2>
+
+            <div class="setting-group">
+                <label>目标时间：</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="timeMode" value="auto" checked>
+                        当前时间（自动）
+                    </label>
+                    <label>
+                        <input type="radio" name="timeMode" value="manual">
+                        手动输入：<input type="text" id="manualTime" placeholder="MMDDHHmm" maxlength="8">
+                    </label>
+                    <label>
+                        <input type="radio" name="timeMode" value="future">
+                        <select id="futureMinutes">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                        </select> 分钟后
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>盲选人数：</label>
+                <select id="blindPeople">
+                    <option value="3" selected>3人</option>
+                    <option value="4">4人</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label>每人点击次数：</label>
+                <select id="clicksPerPerson">
+                    <option value="1">1次</option>
+                    <option value="2">2次</option>
+                    <option value="3" selected>3次</option>
+                    <option value="4">4次</option>
+                    <option value="5">5次</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label>
+                    <input type="checkbox" id="soundEnabled" checked>
+                    音效开启
+                </label>
+            </div>
+
+            <div class="setting-buttons">
+                <button class="btn-settings" id="btnHistory">历史记录</button>
+                <button class="btn-settings btn-primary" id="btnConfirmSettings">确定</button>
+            </div>
+        </div>
+
+        <!-- 历史记录面板 -->
+        <div class="history-panel" id="historyPanel">
+            <h2>历史记录</h2>
+            <div class="history-list" id="historyList"></div>
+            <div class="setting-buttons">
+                <button class="btn-settings" id="btnClearHistory">清空历史</button>
+                <button class="btn-settings btn-primary" id="btnCloseHistory">关闭</button>
+            </div>
+        </div>
+
+        <!-- 结果展示面板（隐藏，不再使用） -->
+        <div class="result-panel" id="resultPanel" style="display: none;">
+            <h2>🎉 魔术揭晓 🎉</h2>
+            <div class="result-content">
+                <div class="result-numbers" id="resultNumbers"></div>
+                <div class="result-sum">
+                    <span>总和：</span>
+                    <span class="result-value" id="resultValue">0</span>
+                </div>
+                <div class="result-time">
+                    <span>目标时间：</span>
+                    <span class="result-target" id="resultTarget">0</span>
+                </div>
+                <div class="result-match" id="resultMatch">✨ 完美匹配！✨</div>
+            </div>
+            <button class="btn-settings btn-primary" id="btnCloseResult">关闭</button>
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/audio.js"></script>
+    <script src="js/magic.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+</html>
